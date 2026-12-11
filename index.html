@@ -1,104 +1,2070 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b1d">
-<title>Асаду 14 — День рождения!</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#090d1f" />
+  <title>С Днём Рождения, Асад! 🎂 14 лет — Мистер Фиш Edition</title>
+  <style>
+    /* ==========================================================================
+       НАСТРОЙКИ ДИЗАЙНА И ЦВЕТОВОЙ ПАЛИТРЫ
+       Вы можете легко менять основные цвета здесь в :root
+       ========================================================================== */
+    :root {
+      --bg-deep: #070b1a;
+      --bg-card: rgba(18, 25, 52, 0.72);
+      --bg-card-hover: rgba(26, 36, 74, 0.88);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.45);
 
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+
+      --accent-gold: #fbbf24;
+      --accent-cyan: #22d3ee;
+      --accent-pink: #f472b6;
+      --accent-purple: #a855f7;
+      --accent-green: #34d399;
+
+      --grad-main: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #f472b6 100%);
+      --grad-gold: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      --grad-fish: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-glow: 0 10px 40px -10px rgba(34, 211, 238, 0.3);
+      --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Сброс и базовые стили */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       АНИМИРОВАННЫЙ КОСМИЧЕСКО-ПРАЗДНИЧНЫЙ ФОН
+       ========================================================================== */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(34, 211, 238, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(244, 114, 182, 0.18), transparent 50%),
+        #070b1a;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; background: #22d3ee; top: -80px; left: -60px; }
+    .orb-2 { width: 420px; height: 420px; background: #a855f7; bottom: -100px; right: -80px; animation-delay: -6s; }
+    .orb-3 { width: 260px; height: 260px; background: #fbbf24; top: 45%; left: 55%; opacity: 0.2; animation-delay: -12s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -50px) scale(1.15); }
+    }
+
+    /* Полноэкранный Canvas для конфетти и салютов */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    /* ==========================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ И УПРАВЛЕНИЯ
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(7, 11, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      background: var(--grad-gold);
+      color: #111827;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.music-on {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(168, 85, 247, 0.28));
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Навигационное меню по 9 разделам */
+    .nav-strip {
+      max-width: 1200px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-strip::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-pill.active {
+      background: var(--grad-main);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.45);
+    }
+
+    .nav-pill.locked {
+      opacity: 0.65;
+    }
+
+    /* ==========================================================================
+       ОСНОВНОЙ КОНТЕЙНЕР И АНИМАЦИЯ ПЕРЕКЛЮЧЕНИЯ СТРАНИЦ
+       ========================================================================== */
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Общие карточки и заголовки */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Премиум-кнопки с эффектом свечения */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--grad-main);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(168, 85, 247, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 34px rgba(34, 211, 238, 0.55);
+    }
+
+    .btn-gold {
+      background: var(--grad-gold);
+      color: #111827;
+      box-shadow: 0 8px 28px rgba(251, 191, 36, 0.4);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 34px rgba(251, 191, 36, 0.6);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Эффект волны (ripple) на кнопках */
+    .ripple-effect {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(34,211,238,0.9), rgba(244,114,182,0));
+      transform: translate(-50%, -50%) scale(1);
+      animation: clickBurst 0.55s ease-out forwards;
+      z-index: 9999;
+    }
+    @keyframes clickBurst {
+      to { transform: translate(-50%, -50%) scale(7); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       1. ГЛАВНАЯ СТРАНИЦА
+       ========================================================================== */
+    .hero-card {
+      text-align: center;
+      padding: 46px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-14-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 32px;
+      background: var(--grad-main);
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.65);
+      margin-bottom: 22px;
+      animation: heroFloat 3.5s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fde047, #22d3ee, #f472b6, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shineText 5s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    /* Обратный отсчёт */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 130px));
+      justify-content: center;
+      gap: 14px;
+      margin: 26px auto 34px;
+    }
+
+    .count-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 20px;
+      padding: 16px 10px;
+      box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.08);
+    }
+
+    .count-num {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1;
+    }
+
+    .count-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .status-banner {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde047;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       2. ПОЗДРАВИТЕЛЬНОЕ ПИСЬМО
+       ========================================================================== */
+    .letter-paper {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(22, 30, 62, 0.92), rgba(14, 19, 40, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 48px);
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-paper p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .letter-highlight {
+      background: rgba(34, 211, 238, 0.12);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 14px 18px;
+      border-radius: 0 14px 14px 0;
+      margin: 20px 0;
+      font-style: italic;
+      color: #bae6fd;
+    }
+
+    .letter-footer {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      text-align: center;
+    }
+
+    .read-done-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       3. 14 ПОЖЕЛАНИЙ
+       ========================================================================== */
+    .wishes-stats {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .wish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .wish-card.liked {
+      border-color: var(--accent-gold);
+      box-shadow: 0 8px 28px rgba(251, 191, 36, 0.25);
+    }
+
+    .wish-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+    }
+
+    .wish-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .wish-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .wish-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. РАЗДЕЛ «МИСТЕР ФИШ»
+       ========================================================================== */
+    .fish-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .fish-game-box {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(59, 130, 246, 0.16));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .fish-clicker-btn {
+      font-size: 4.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      user-select: none;
+      filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.6));
+      margin: 10px 0;
+    }
+    .fish-clicker-btn:active {
+      transform: scale(0.86) rotate(-8deg);
+    }
+
+    .memes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .meme-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .meme-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-pink);
+    }
+
+    .meme-top {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .meme-quote {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .meme-caption {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. ВИКТОРИНА ОБ ИМЕНИННИКЕ
+       ========================================================================== */
+    .quiz-box {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress-wrap {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--grad-main);
+      transition: width 0.4s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--accent-cyan);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(52, 211, 153, 0.25);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #f43f5e;
+      color: #fecdd3;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 600;
+      display: none;
+    }
+
+    /* ==========================================================================
+       6. СЕКРЕТНЫЕ ПОДАРКИ
+       ========================================================================== */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .gift-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-box:hover:not(.opened) {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--accent-gold);
+      box-shadow: 0 12px 34px rgba(251, 191, 36, 0.25);
+    }
+
+    .gift-emoji {
+      font-size: 3.6rem;
+      margin-bottom: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-box:hover:not(.opened) .gift-emoji {
+      animation: giftShake 0.5s ease infinite;
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+
+    .gift-box.opened {
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.16));
+      border-color: var(--accent-cyan);
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       7. ГЕНЕРАТОР СЛУЧАЙНЫХ ПРЕДСКАЗАНИЙ
+       ========================================================================== */
+    .oracle-card {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .oracle-orb {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #67e8f9, #6366f1 55%, #1e1b4b 100%);
+      box-shadow: 0 0 50px rgba(99, 102, 241, 0.7), inset 0 0 24px rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      transition: transform 0.6s ease;
+    }
+
+    .oracle-orb.spinning {
+      animation: oracleSpin 0.7s ease-in-out;
+    }
+
+    @keyframes oracleSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.16) rotate(180deg); filter: brightness(1.4); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .oracle-result {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #f3e8ff;
+      margin-bottom: 22px;
+    }
+
+    /* ==========================================================================
+       8. СТЕНА ПОЖЕЛАНИЙ
+       ========================================================================== */
+    .wall-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .wall-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-field:focus, .textarea-field:focus, .select-field:focus {
+      border-color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .select-field option {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .wall-messages {
+      display: grid;
+      gap: 14px;
+    }
+
+    .wall-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+      animation: pageEnter 0.35s ease;
+    }
+
+    .wall-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .wall-author {
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wall-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       9. ФИНАЛЬНАЯ СТРАНИЦА И ТОРТ
+       ========================================================================== */
+    .finale-card {
+      text-align: center;
+      padding: 46px 24px;
+      background: radial-gradient(circle at top, rgba(251, 191, 36, 0.16), rgba(18, 25, 52, 0.85));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .cake-interactive {
+      font-size: 5rem;
+      cursor: pointer;
+      display: inline-block;
+      margin: 14px 0;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+    .cake-interactive:hover {
+      transform: scale(1.1);
+    }
+
+    /* ==========================================================================
+       ПОЛНОЭКРАННОЕ ОКНО ЗАЩИТЫ ОТ ПРОПУСКА ПОЗДРАВЛЕНИЯ
+       ========================================================================== */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 8, 20, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeInOverlay 0.28s ease;
+    }
+
+    .lock-overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lock-modal {
+      max-width: 560px;
+      width: 100%;
+      background: linear-gradient(145deg, #172042, #0d1329);
+      border: 2px solid var(--accent-gold);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 0 70px rgba(251, 191, 36, 0.35);
+      animation: popModal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popModal {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lock-fish {
+      font-size: 4.5rem;
+      display: inline-block;
+      margin-bottom: 14px;
+      animation: heroFloat 2s ease-in-out infinite;
+    }
+
+    .lock-title {
+      font-size: clamp(1.35rem, 3.8vw, 1.9rem);
+      font-weight: 900;
+      color: #fde047;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================================================
+       ВСПЛЫВАЮЩИЕ СООБЩЕНИЯ (TOASTS) И ПАСХАЛКА
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      animation: toastIn 0.3s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .secret-fish-trigger {
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .secret-fish-trigger:hover { transform: scale(1.3) rotate(12deg); }
+
+    /* ==========================================================================
+       АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .fish-hero,
+      .wall-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 300px;
+      }
+      .glass-card {
+        padding: 20px 16px;
+      }
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar">
- <div class="shell nav">
-  <div class="brand">ASAD<span>14</span> ✦</div>
-  <nav class="navlinks" aria-label="Навигация">
-   <button class="active" data-go="home">Главная</button><button data-go="letter">Письмо</button><button data-go="wishes">14 пожеланий</button><button data-go="fish">Мистер Фиш</button><button data-go="quiz">Викторина</button><button data-go="gifts">Подарки</button><button data-go="prediction">Предсказание</button><button data-go="wall">Стена</button><button data-go="finale">Финал</button>
-  </nav>
-  <button class="music" id="musicBtn" type="button">♫ Музыка: выкл.</button>
- </div>
-</header>
-<main id="site">
-<section class="hero shell" id="home">
- <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
- <div>
-  <div class="eyebrow">✦ 12 декабря 2026 · особенный день ✦</div>
-  <h1>С днём рождения,<br><span class="gradient">Асад!</span></h1>
-  <p>Сегодня прокачивается твой уровень до <b>14</b>. Желаем эпичных побед, невероятных приключений и чтобы удача всегда была на твоей стороне!</p>
-  <div class="hero-actions"><button class="btn" data-go="letter" type="button">Открыть поздравление ✨</button><button class="btn secondary" id="surpriseTop" type="button">Сюрприз 🎁</button></div>
-  <div class="countdown" aria-label="Обратный отсчёт">
-   <div class="timebox"><strong id="days">00</strong><small>дней</small></div><div class="timebox"><strong id="hours">00</strong><small>часов</small></div><div class="timebox"><strong id="minutes">00</strong><small>минут</small></div><div class="timebox"><strong id="seconds">00</strong><small>секунд</small></div>
+  <!-- Анимированный фон -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
-  <p id="countLabel" style="font-size:12px;margin-top:12px">До твоего дня рождения осталось…</p>
- </div>
-</section>
-<section class="section shell" id="letter">
- <div class="section-head"><div class="kicker">самое важное</div><h2>Письмо для Асада 💌</h2><p>Это нельзя пролистать. Тут официально много хороших слов и немного подозрительного юмора.</p></div>
- <article class="glass letter">
-  <p>Дорогой Асад!</p>
-  <p>С днём рождения! Сегодня тебе исполняется <b>14 лет</b> — поздравляем с новым уровнем! Желаем, чтобы в жизни было побольше моментов, когда всё получается с первой попытки, интернет не лагает, а будильник почему-то сам решает дать поспать ещё час.</p>
-  <p>Пусть каждый день приносит что-то интересное: новые идеи, классные знакомства, смешные истории и поводы гордиться собой. Желаем здоровья, сил, уверенности и огромного запаса хорошего настроения. Если вдруг появится сложный босс под названием «контрольная» — пусть у тебя всегда будет нужный навык и правильный ответ.</p>
-  <p>Не забывай отдыхать, смеяться над глупостями, пробовать новое и оставаться собой. Пусть рядом будут люди, с которыми можно и серьёзно поговорить, и смеяться до слёз. А все неприятности пусть уходят быстрее, чем заряд телефона на одном проценте.</p>
-  <p>И отдельное пожелание от мистера Фиша: чтобы рыбные дела шли отлично, удача клевала каждый день, а проблемы попадались только в мемах. 🐟</p>
-  <p>С четырнадцатилетием! Пусть этот год станет одним из самых ярких — с большими победами, крутыми воспоминаниями и кучей счастливых моментов.</p>
-  <div class="signature">Твой друг ❤️</div>
-  <p style="font-size:12px;color:var(--muted);margin-top:10px">P.S. Если дочитал до сюда — ты заслужил уважение мистера Фиша.</p>
- </article>
-</section>
-<section class="section shell" id="wishes">
- <div class="section-head"><div class="kicker">14 причин улыбнуться</div><h2>14 пожеланий 🎯</h2><p>По одному пожеланию на каждый год твоего нового уровня.</p></div>
- <div class="grid" id="wishGrid"></div>
-</section>
-<section class="section shell" id="fish">
- <div class="section-head"><div class="kicker">эксклюзивный выпуск</div><h2>Мистер Фиш 🐟</h2><p>Он не просил разрешения появиться на сайте. Он просто здесь главный.</p></div>
- <div class="fishbox">
-  <div class="glass fish-main"><div class="fish-art">🐟</div><h3>Мистер Фиш</h3><p>Легендарная рыба, эксперт по праздникам, мемам и внезапным появлениям. Его девиз: «Меньше грусти — больше пузырьков!»</p><button class="btn" id="fishSpeak" type="button">Спросить мистера Фиша</button></div>
-  <div class="jokes">
-   <div class="glass joke"><span>🐠</span><div>Почему рыбы не играют в прятки?<br><small style="color:var(--muted)">Потому что их всё равно выдаёт всплывающее окно.</small></div></div>
-   <div class="glass joke"><span>🎮</span><div>Асад достиг 14 уровня!<br><small style="color:var(--muted)">Новый навык разблокирован: быть ещё круче.</small></div></div>
-   <div class="glass joke"><span>🫧</span><div>Мистер Фиш зашёл в чат…<br><small style="color:var(--muted)">…и забрал весь кислород у скучных шуток.</small></div></div>
-   <div class="glass joke"><span>👑</span><div>Кто сегодня главный?<br><small style="color:var(--muted)">Асад. Даже рыба это подтвердила.</small></div></div>
+
+  <!-- Полноэкранный Canvas для конфетти и фейерверков -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ========================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-logo" title="Нажми 5 раз для секрета 👀">
+        <span>🐟 Асад · 14 лет</span>
+        <span class="brand-badge">12.12.2026</span>
+      </div>
+
+      <div class="top-controls">
+        <button class="icon-btn" id="confetti-btn" type="button">🎉 Конфетти</button>
+        <button class="icon-btn" id="music-toggle" type="button">🔇 Музыка: ВЫКЛ</button>
+      </div>
+    </div>
+
+    <!-- Навигация по всем 9 разделам -->
+    <nav class="nav-strip" id="nav-strip" aria-label="Разделы сайта">
+      <button class="nav-pill active" data-page="home">🏠 Главная</button>
+      <button class="nav-pill" data-page="letter">💌 Письмо</button>
+      <button class="nav-pill locked" data-page="wishes">🌟 14 пожеланий</button>
+      <button class="nav-pill locked" data-page="mister-fish">🐟 Мистер Фиш</button>
+      <button class="nav-pill locked" data-page="quiz">🧠 Викторина</button>
+      <button class="nav-pill locked" data-page="gifts">🎁 Подарки</button>
+      <button class="nav-pill locked" data-page="oracle">🔮 Предсказания</button>
+      <button class="nav-pill locked" data-page="wall">📝 Стена</button>
+      <button class="nav-pill locked" data-page="finale">🎆 Финал</button>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       ОСНОВНОЙ КОНТЕНТ: 9 РАЗДЕЛОВ САЙТА
+       ======================================================================== -->
+  <main class="app-container">
+
+    <!-- 1. ГЛАВНАЯ СТРАНИЦА -->
+    <section class="page-section active" id="page-home">
+      <div class="glass-card hero-card">
+        <div class="hero-14-badge" id="secret-14" title="Кликни на меня!">14</div>
+        <h1 class="hero-title">С днём рождения, Асад!</h1>
+        <p class="hero-desc">
+          Добро пожаловать на твой персональный праздничный портал, легендарный <strong>Мистер Фиш</strong>!
+          Сегодня тебе исполняется <strong>14 лет</strong> — время новых побед, крутых историй,
+          безлимитного веселья и исполнения самых смелых планов.
+        </p>
+
+        <!-- Обратный отсчёт до 12 декабря 2026 -->
+        <div id="countdown-title" style="font-weight:700; color:#22d3ee; letter-spacing:0.04em;">
+          ⏳ ОБРАТНЫЙ ОТСЧЁТ ДО 12 ДЕКАБРЯ 2026:
+        </div>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="count-box"><div class="count-num" id="cd-days">00</div><div class="count-label">Дней</div></div>
+          <div class="count-box"><div class="count-num" id="cd-hours">00</div><div class="count-label">Часов</div></div>
+          <div class="count-box"><div class="count-num" id="cd-mins">00</div><div class="count-label">Минут</div></div>
+          <div class="count-box"><div class="count-num" id="cd-secs">00</div><div class="count-label">Секунд</div></div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="navigateTo('letter')">💌 Открыть поздравление</button>
+          <button class="btn btn-primary" onclick="launchFireworksBurst()">🎆 Запустить салют</button>
+        </div>
+
+        <div class="status-banner" id="unlock-status-banner">
+          🔒 Подсказка: чтобы открыть остальные 7 разделов, сначала прочитай поздравительное письмо!
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ПОЗДРАВИТЕЛЬНОЕ ПИСЬМО -->
+    <section class="page-section" id="page-letter">
+      <div class="section-header">
+        <span class="section-tag">Раздел 2 · Обязательно к прочтению</span>
+        <h2 class="section-title">Поздравительное письмо для Асада</h2>
+        <p class="section-subtitle">Душевное, честное и немного смешное послание на твоё 14-летие</p>
+      </div>
+
+      <article class="letter-paper" id="letter-content">
+        <!-- Текст письма можно легко отредактировать прямо здесь или в JS -->
+        <p><strong>Дорогой Асад (он же великий и неповторимый Мистер Фиш)! 🐟🎉</strong></p>
+        <p>
+          Вот и наступил этот день — <strong>12 декабря 2026 года</strong>! Тебе официально исполняется
+          <strong>14 лет</strong>. Это уже не просто цифра, а целый новый уровень в игре под названием жизнь:
+          впереди ещё больше свободы, крутых идей, новых побед, смеха до слёз и моментов, которые мы будем
+          вспоминать годами.
+        </p>
+        <p>
+          Мы знаем тебя как человека, с которым никогда не бывает скучно. Ты умеешь поднять настроение
+          одной фразой, поддержать в нужную минуту и превратить любой обычный день в настоящее приключение.
+          Пусть твоя энергия никогда не садится (даже когда у телефона 1% батареи!), а вокруг всегда будут
+          настоящие, верные друзья.
+        </p>
+        <div class="letter-highlight">
+          «Быть Мистером Фишем — это не просто мем, это состояние души: плыть только вперёд, не попадаться
+          на глупые крючки и всегда находить самый крутой улов!» 🐟✨
+        </div>
+        <p>
+          Желаем тебе в твои 14 лет железного здоровья, лёгкой учёбы без лишней головной боли, топового
+          вайба каждый день, успехов во всём, за что бы ты ни взялся, и чтобы все твои цели достигались
+          быстрее, чем остывает горячая пицца.
+        </p>
+        <p>
+          Спасибо, что ты есть, бро! С днём рождения! 🎂🔥
+        </p>
+
+        <div class="letter-footer" id="letter-footer">
+          <button class="btn btn-gold" id="confirm-read-btn" type="button">
+            ✅ Я прочитал поздравление
+          </button>
+          <p style="font-size:0.88rem; color:#94a3b8; margin-top:10px;">
+            Нажми эту кнопку, чтобы разблокировать все разделы сайта!
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. 14 ПОЖЕЛАНИЙ -->
+    <section class="page-section" id="page-wishes">
+      <div class="section-header">
+        <span class="section-tag">Раздел 3 · Ровно 14 карточек</span>
+        <h2 class="section-title">14 пожеланий на твои 14 лет</h2>
+        <p class="section-subtitle">Нажимай на карточки, чтобы отметить любимые пожелания и получить искры!</p>
+      </div>
+      <div class="wishes-stats" id="wishes-stats">Отмечено пожеланий: 0 из 14 ⭐</div>
+      <div class="wishes-grid" id="wishes-grid"></div>
+    </section>
+
+    <!-- 4. РАЗДЕЛ «МИСТЕР ФИШ» -->
+    <section class="page-section" id="page-mister-fish">
+      <div class="section-header">
+        <span class="section-tag">Раздел 4 · Легендарная рубрика</span>
+        <h2 class="section-title">Штаб-квартира «Мистера Фиша» 🐟</h2>
+        <p class="section-subtitle">Мемы, золотые правила и кликер для поднятия настроения</p>
+      </div>
+
+      <div class="fish-hero">
+        <div class="glass-card">
+          <h3 style="font-size:1.35rem; margin-bottom:12px; color:#22d3ee;">📜 Кодекс Мистера Фиша</h3>
+          <ul style="list-style:none; display:grid; gap:10px; color:#e2e8f0;">
+            <li>1. Если день пошёл не так — сделай «буль-буль» и иди дальше.</li>
+            <li>2. Никогда не отказывайся от вкусной еды и хорошего катка/матча.</li>
+            <li>3. Настоящий Мистер Фиш в 14 лет выглядит на миллион долларов.</li>
+            <li>4. Секретное оружие: харизма + смех, от которого смеются все вокруг.</li>
+          </ul>
+          <button class="btn btn-primary" style="margin-top:18px;" id="random-fish-joke-btn" type="button">
+            😂 Случайный прикол про Фиша
+          </button>
+          <p id="fish-joke-output" style="margin-top:14px; color:#fde047; font-weight:700;"></p>
+        </div>
+
+        <div class="fish-game-box">
+          <h3 style="font-size:1.25rem; margin-bottom:6px;">🎮 Кликер: Покорми Мистера Фиша</h3>
+          <p style="font-size:0.9rem; color:#cbd5e1;">Кликай по рыбке, чтобы набирать очки крутости!</p>
+          <button class="fish-clicker-btn" id="fish-clicker-btn" type="button">🐟</button>
+          <div style="font-size:1.3rem; font-weight:900; color:#fde047;">
+            Очки Фиша: <span id="fish-score">0</span>
+          </div>
+          <div id="fish-rank" style="font-size:0.9rem; color:#67e8f9; margin-top:4px;">Ранг: Малёк-новичок</div>
+        </div>
+      </div>
+
+      <div class="memes-grid" id="memes-grid"></div>
+    </section>
+
+    <!-- 5. ВИКТОРИНА ОБ ИМЕНИННИКЕ -->
+    <section class="page-section" id="page-quiz">
+      <div class="section-header">
+        <span class="section-tag">Раздел 5 · Проверка легенды</span>
+        <h2 class="section-title">Викторина про Асада 🧠</h2>
+        <p class="section-subtitle">Ответь на вопросы и узнай, насколько ты крутой Мистер Фиш!</p>
+      </div>
+
+      <div class="glass-card quiz-box" id="quiz-box"></div>
+    </section>
+
+    <!-- 6. СЕКРЕТНЫЕ ПОДАРКИ -->
+    <section class="page-section" id="page-gifts">
+      <div class="section-header">
+        <span class="section-tag">Раздел 6 · Сюрпризы</span>
+        <h2 class="section-title">Секретные подарки 🎁</h2>
+        <p class="section-subtitle">Нажимай на коробки и открывай праздничные сюрпризы!</p>
+      </div>
+      <div class="gifts-grid" id="gifts-grid"></div>
+    </section>
+
+    <!-- 7. ГЕНЕРАТОР СЛУЧАЙНЫХ ПРЕДСКАЗАНИЙ -->
+    <section class="page-section" id="page-oracle">
+      <div class="section-header">
+        <span class="section-tag">Раздел 7 · Магия 14-летия</span>
+        <h2 class="section-title">Оракул Мистера Фиша 🔮</h2>
+        <p class="section-subtitle">Узнай, что ждёт тебя в новом году жизни!</p>
+      </div>
+
+      <div class="glass-card oracle-card">
+        <div class="oracle-orb" id="oracle-orb">🔮</div>
+        <div class="oracle-result" id="oracle-result">
+          Нажми на кнопку ниже, чтобы шар предсказал твой главный апгрейд в 14 лет!
+        </div>
+        <button class="btn btn-primary" id="oracle-btn" type="button">✨ Получить предсказание</button>
+      </div>
+    </section>
+
+    <!-- 8. СТЕНА ПОЖЕЛАНИЙ -->
+    <section class="page-section" id="page-wall">
+      <div class="section-header">
+        <span class="section-tag">Раздел 8 · Книга друзей</span>
+        <h2 class="section-title">Стена пожеланий 📝</h2>
+        <p class="section-subtitle">Оставь своё поздравление Асаду — оно сохранится прямо здесь!</p>
+      </div>
+
+      <div class="wall-layout">
+        <form class="glass-card wall-form" id="wall-form">
+          <h3 style="margin-bottom:4px;">Написать поздравление</h3>
+          <input class="input-field" id="wall-name" type="text" maxlength="30" placeholder="Твоё имя (например, Бро)" required />
+          <select class="select-field" id="wall-emoji">
+            <option value="🎉">🎉 Праздничный салют</option>
+            <option value="🐟">🐟 Мистер Фиш</option>
+            <option value="🔥">🔥 Огонь</option>
+            <option value="🎂">🎂 Тортик</option>
+            <option value="👑">👑 Корона</option>
+          </select>
+          <textarea class="textarea-field" id="wall-text" rows="4" maxlength="240" placeholder="Напиши тёплые или смешные слова для Асада..." required></textarea>
+          <button class="btn btn-gold" type="submit">🚀 Отправить на стену</button>
+        </form>
+
+        <div class="wall-messages" id="wall-messages"></div>
+      </div>
+    </section>
+
+    <!-- 9. ФИНАЛЬНАЯ СТРАНИЦА -->
+    <section class="page-section" id="page-finale">
+      <div class="glass-card finale-card">
+        <span class="section-tag">Раздел 9 · Гранд-финал</span>
+        <h2 class="hero-title" style="margin-top:8px;">АСАД, ТЫ — ЛЕГЕНДА! 🏆</h2>
+        <p class="hero-desc">
+          Пусть твои <strong>14 лет</strong> станут самым ярким, весёлым и успешным годом!
+          Загадай самое главное желание и нажми на торт, чтобы задуть свечи!
+        </p>
+
+        <div class="cake-interactive" id="cake-btn" title="Нажми, чтобы задуть свечи!">🎂</div>
+        <div id="cake-status" style="color:#fde047; font-weight:700; margin-bottom:24px;">
+          🕯️ Свечи горят! Нажми на торт, чтобы загадать желание и задуть их!
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="launchMegaSalute()">🎆 ЗАПУСТИТЬ МЕГА-САЛЮТ!</button>
+          <button class="btn btn-outline" onclick="navigateTo('home')">🏠 На главную</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Футер с пасхалкой и кнопкой сброса (для проверки) -->
+  <footer class="site-footer">
+    <div>
+      Сделано специально для Асада на 14-летие (12.12.2026) ·
+      <span class="secret-fish-trigger" id="footer-secret-fish" title="Тсс... пасхалка!">🐟</span>
+    </div>
+    <div style="margin-top:8px;">
+      <button id="reset-progress-btn" type="button" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:0.78rem;text-decoration:underline;">
+        Сбросить сохранённый прогресс
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       ПОЛНОЭКРАННОЕ ОКНО ЗАЩИТЫ ОТ ПРОПУСКА ПОЗДРАВЛЕНИЯ
+       ======================================================================== -->
+  <div class="lock-overlay" id="lock-overlay" role="dialog" aria-modal="true">
+    <div class="lock-modal">
+      <div class="lock-fish">🐟🛑</div>
+      <h2 class="lock-title">НО НО НО! 🐟 МИСТЕР ФИШ, ПРОЧИТАЙ СНАЧАЛА ПОЖЕЛАНИЕ! 😂</h2>
+      <p style="color:#cbd5e1; margin-bottom:24px;">
+        Пытаешься проскочить без чтения? Не выйдет! Сначала открой письмо и нажми «Я прочитал поздравление».
+      </p>
+      <button class="btn btn-gold" id="lock-go-read-btn" type="button">Ладно, читаю 😂</button>
+    </div>
   </div>
- </div>
-</section>
-<section class="section shell" id="quiz">
- <div class="section-head"><div class="kicker">проверка знаний</div><h2>Викторина об имениннике 🧠</h2><p>Проверь, насколько хорошо ты знаешь главного героя этого дня. Здесь можно отвечать и просто ради веселья.</p></div>
- <div class="glass quiz">
-  <div class="quiz-meta"><span id="quizStep">Вопрос 1 из 5</span><span id="quizScore">Счёт: 0</span></div><div class="progress"><div id="quizProgress"></div></div>
-  <div id="quizArea"><div class="question">Сколько лет исполняется Асаду?</div><div class="answers"><button class="answer" data-answer="0">13</button><button class="answer" data-answer="1">14</button><button class="answer" data-answer="2">15</button><button class="answer" data-answer="3">100 (по вайбу)</button></div></div>
- </div>
-</section>
-<section class="section shell" id="gifts">
- <div class="section-head"><div class="kicker">только для именинника</div><h2>Секретные подарки 🎁</h2><p>Выбери коробку и открой сюрприз. Внутри — праздничная магия.</p></div>
- <div class="giftgrid">
-  <button class="glass gift" data-gift="0" type="button"><span class="boxemoji">🎁</span><h3>Коробка №1</h3><p>Нажми, чтобы открыть</p></button>
-  <button class="glass gift" data-gift="1" type="button"><span class="boxemoji">🎁</span><h3>Коробка №2</h3><p>Нажми, чтобы открыть</p></button>
-  <button class="glass gift" data-gift="2" type="button"><span class="boxemoji">🎁</span><h3>Коробка №3</h3><p>Нажми, чтобы открыть</p></button>
- </div>
-</section>
-<section class="section shell" id="prediction">
- <div class="section-head"><div class="kicker">заглянем в будущее</div><h2>Генератор предсказаний 🔮</h2><p>Мистер Фиш подключился к космическому Wi-Fi и готов раскрыть твою судьбу.</p></div>
- <div class="glass prediction"><div class="crystal">🔮</div><div class="prediction-text" id="predictionText">Нажми на кнопку — и узнай, что приготовил тебе новый год жизни!</div><button class="btn" id="predictBtn" type="button">Узнать предсказание ✨</button></div>
-</section>
-<section class="section shell" id="wall">
- <div class="section-head"><div class="kicker">оставь свой след</div><h2>Стена пожеланий 📝</h2><p>Напиши доброе слово для Асада. Сообщения сохраняются в этом браузере.</p></div>
- <div class="glass wall">
-  <form id="wishForm"><input class="field" id="wishName" maxlength="28" placeholder="Твоё имя" required><textarea class="field" id="wishMessage" maxlength="240" placeholder="Напиши пожелание Асаду…" required></textarea><button class="btn" type="submit">Опубликовать ❤️</button></form>
-  <div class="wall-list" id="wallList"></div>
- </div>
-</section>
-<section class="finale shell" id="finale">
- <div class="eyebrow">миссия выполнена · уровень 14</div>
- <h2><span class="gradient">С ДНЁМ<br>РОЖДЕНИЯ!</span></h2>
- <p>Асад, пусть впереди будет целая вселенная крутых событий. Ты легенда этого дня! 🥳</p>
- <button class="btn" id="fireworksBtn" type="button">Запустить праздничный салют 🎆</button>
- <p style="font-size:13px;margin-top:25px">12.12.2026 · Сделано с уважением и хорошим настроением</p>
- <div class="secret" id="easter" style="margin-top:28px;font-size:12px">псс… нажми сюда 5 раз для секретного сообщения</div>
-</section>
-</main>
-<footer class="footer">ASAD 14 · Праздничный сайт · Все права на хорошее настроение принадлежат Асаду</footer>
-<div class="overlay hidden" id="messageModal"><div class="glass modal"><div class="fish" id="modalEmoji">✨</div><h2 id="modalTitle">Сюрприз!</h2><p id="modalText"></p><div class="modal-actions"><button class="btn" id="modalClose" type="button">Круто! ❤️</button></div></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="script.js" defer></script>
+
+  <!-- Контейнер для всплывающих сообщений -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* ========================================================================
+       ДАННЫЕ САЙТА — ЛЕГКО РЕДАКТИРОВАТЬ ПОД СЕБЯ!
+       ======================================================================== */
+
+    // 14 пожеланий для раздела №3
+    const WISHES_DATA = [
+      { icon: "⚡", title: "Бесконечная энергия", text: "Чтобы сил хватало на всё: и на друзей, и на игры, и на крутые проекты!" },
+      { icon: "🧠", title: "Мозг уровня Гений", text: "Пусть любая сложная тема даётся с первого раза и без зубрёжки." },
+      { icon: "😂", title: "Смех до слёз", text: "Чтобы каждый день находился повод посмеяться так, как умеешь только ты." },
+      { icon: "🏆", title: "Только победы", text: "В играх, в спорте, в спорах и в жизни — всегда забирай первое место!" },
+      { icon: "💸", title: "Карманы с удачей", text: "Пусть деньги и крутые возможности сами находят дорогу к тебе." },
+      { icon: "🤝", title: "Настоящие друзья", text: "Чтобы рядом всегда были люди, на которых можно положиться на 100%." },
+      { icon: "🎮", title: "Пинг 1 мс и высокий FPS", text: "Никаких лагов ни в катке, ни в реальной жизни!" },
+      { icon: "🐟", title: "Статус Мистера Фиша", text: "Оставайся таким же легендарным, оригинальным и неповторимым!" },
+      { icon: "✈️", title: "Крутые путешествия", text: "Увидеть море новых мест, городов и собрать тонну ярких фото." },
+      { icon: "🍕", title: "Вкуснейшая еда", text: "Пусть пицца всегда будет горячей, а любимые вкусняшки — в холодильнике." },
+      { icon: "🛡️", title: "Железное здоровье", text: "Никаких простуд и плохого самочувствия — только бодрость и драйв!" },
+      { icon: "🚀", title: "Смелые мечты", text: "Не бойся ставить огромные цели — в 14 лет самое время начинать!" },
+      { icon: "😎", title: "Харизма 999+", text: "Чтобы ты заходил в комнату — и сразу становилось веселее." },
+      { icon: "🎂", title: "Лучший 14-й год", text: "Пусть от 12 декабря 2026 до следующего ДР каждый день будет особенным!" }
+    ];
+
+    // Мемы и приколы для раздела «Мистер Фиш»
+    const FISH_MEMES = [
+      { top: "ФАКТ №1", quote: "Когда Асад заходит в чат — уровень веселья подскакивает на +500%.", caption: "Учёные до сих пор не поняли, как он это делает." },
+      { top: "ФАКТ №2", quote: "Мистер Фиш не опаздывает. Он просто плывёт по течению времени красиво.", caption: "Оправдание, которое работает в 14 лет." },
+      { top: "ФАКТ №3", quote: "Если кто-то спрашивает «кто тут главный?», просто покажи им этот сайт.", caption: "Официальный сертификат крутости." },
+      { top: "ФАКТ №4", quote: "Секрет успеха Асада: 50% таланта, 50% юмора и 100% вайба Мистера Фиша.", caption: "Да, это 200%. Ему можно." }
+    ];
+
+    const FISH_JOKES = [
+      "🐟 Мистер Фиш заказал пиццу, и курьер попросил у него автограф!",
+      "😂 У Асада в 14 лет Wi-Fi ловит даже под водой!",
+      "⚡ Мистер Фиш не спит — он просто переходит в энергосберегающий режим легенды.",
+      "🔥 Когда Асад шутит, даже будильник смеётся и забывает звонить."
+    ];
+
+    // Вопросы для викторины (раздел №5)
+    const QUIZ_DATA = [
+      {
+        q: "Сколько лет исполняется Асаду 12 декабря 2026 года?",
+        options: ["12 лет", "14 лет — идеальный возраст легенды!", "99 лет по уровню мудрости"],
+        correct: 1,
+        comment: "Точно! Ровно 14 лет! 🎂"
+      },
+      {
+        q: "Какое секретное прозвище сегодня звучит чаще всего?",
+        options: ["Капитан Картошка", "Мистер Фиш 🐟", "Агент 007"],
+        correct: 1,
+        comment: "Конечно же, Мистер Фиш! 🐟🔥"
+      },
+      {
+        q: "Что нужно сделать перед тем, как гулять по остальным разделам сайта?",
+        options: ["Прочитать поздравительное письмо!", "Перезагрузить роутер", "Станцевать лезгинку"],
+        correct: 0,
+        comment: "Иначе выскочит суровый Мистер Фиш с «НО НО НО!» 😂"
+      },
+      {
+        q: "Главная суперсила Асада в компании друзей:",
+        options: ["Исчезать, когда надо мыть посуду", "Делать любой момент смешным и крутым", "Спать с открытыми глазами"],
+        correct: 1,
+        comment: "100% правда — с тобой всегда весело! 😎"
+      },
+      {
+        q: "Что должно быть на финальной странице этого сайта?",
+        options: ["Домашнее задание по математике", "Огромное поздравление, торт и салют!", "Скучная таблица"],
+        correct: 1,
+        comment: "Именно! Праздник должен быть на максимуме! 🎆"
+      }
+    ];
+
+    // Секретные подарки (раздел №6)
+    const GIFTS_DATA = [
+      { id: 1, title: "Купон на пиццу/вкусняшку 🍕", desc: "Предъяви этот скриншот другу — пора праздновать вкусно!" },
+      { id: 2, title: "Золотая карта Мистера Фиша 🐟", desc: "Даёт +100 к удаче и иммунитет к скуке на весь 2027 год." },
+      { id: 3, title: "Безлимит на крутые катки 🎮", desc: "Только победные матчи и ноль тильта!" },
+      { id: 4, title: "Билет в 14-летие мечты 🎫", desc: "Секретный пропуск в год крутых историй и приключений." },
+      { id: 5, title: "Звание «Главный краш компании» 😎", desc: "Официально подтверждено сегодняшним днём рождения." },
+      { id: 6, title: "Секретное желание ✨", desc: "Закрой глаза, загадай одно желание — оно обязательно сбудется!" }
+    ];
+
+    // Предсказания Оракула (раздел №7)
+    const ORACLE_PREDICTIONS = [
+      "В ближайший месяц тебя ждёт неожиданный, но очень крутой подарок! 🎁",
+      "В этом году ты освоишь навык, от которого все друзья скажут «Вау!» 🚀",
+      "На следующей неделе случится момент, над которым вы будете смеяться весь год 😂",
+      "Твоя удача в 14 лет вырастет в 14 раз — самое время пробовать новое! 🌟",
+      "Мистер Фиш предсказывает: впереди яркое событие, которое ты запомнишь навсегда 🐟✨",
+      "Скоро появится крутая идея — обязательно реализуй её, всё получится! 💡",
+      "Тебя ждёт победа там, где ты даже не ожидал выиграть 🏆"
+    ];
+
+    // Стартовые сообщения на стене пожеланий (раздел №8)
+    const DEFAULT_WALL = [
+      { name: "Лучший друг", emoji: "🔥", text: "Асад, с 14-летием! Будь всегда на высоте, Мистер Фиш! Впереди только топ-моменты!", date: "12.12.2026" },
+      { name: "Команда праздника", emoji: "🎂", text: "Желаем тебе горы подарков, весёлой компании и исполнения всех желаний!", date: "12.12.2026" }
+    ];
+
+    /* ========================================================================
+       СОСТОЯНИЕ ПРИЛОЖЕНИЯ И LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY_READ = "asad14_letter_read";
+    const STORAGE_KEY_LIKES = "asad14_wishes_liked";
+    const STORAGE_KEY_GIFTS = "asad14_gifts_opened";
+    const STORAGE_KEY_FISH = "asad14_fish_score";
+    const STORAGE_KEY_WALL = "asad14_wall_messages";
+
+    let isLetterRead = localStorage.getItem(STORAGE_KEY_READ) === "true";
+    let likedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY_LIKES) || "[]");
+    let openedGifts = JSON.parse(localStorage.getItem(STORAGE_KEY_GIFTS) || "[]");
+    let fishScore = parseInt(localStorage.getItem(STORAGE_KEY_FISH) || "0", 10);
+    let wallMessages = JSON.parse(localStorage.getItem(STORAGE_KEY_WALL) || "null") || DEFAULT_WALL;
+
+    /* ========================================================================
+       НАВИГАЦИЯ И ЗАЩИТА ОТ ПРОПУСКА ПОЗДРАВЛЕНИЯ
+       ======================================================================== */
+    const navPills = document.querySelectorAll(".nav-pill");
+    const pageSections = document.querySelectorAll(".page-section");
+    const lockOverlay = document.getElementById("lock-overlay");
+
+    function updateLockUI() {
+      navPills.forEach(pill => {
+        const page = pill.dataset.page;
+        if (page !== "home" && page !== "letter") {
+          pill.classList.toggle("locked", !isLetterRead);
+          const baseText = pill.textContent.replace(" 🔒", "");
+          pill.textContent = isLetterRead ? baseText : baseText + " 🔒";
+        }
+      });
+
+      const banner = document.getElementById("unlock-status-banner");
+      if (isLetterRead) {
+        banner.textContent = "🔓 Весь сайт разблокирован! Исследуй все 9 разделов, Мистер Фиш!";
+        banner.style.background = "rgba(52, 211, 153, 0.16)";
+        banner.style.borderColor = "rgba(52, 211, 153, 0.45)";
+        banner.style.color = "#6ee7b7";
+      }
+
+      const letterFooter = document.getElementById("letter-footer");
+      if (isLetterRead) {
+        letterFooter.innerHTML = `
+          <div class="read-done-badge">✅ Поздравление прочитано! Все разделы открыты 🎉</div>
+          <div style="margin-top:16px;">
+            <button class="btn btn-primary" onclick="navigateTo('wishes')">🌟 Перейти к 14 пожеланиям</button>
+          </div>
+        `;
+      }
+    }
+
+    function navigateTo(pageId) {
+      // ЗАЩИТА ОТ ПРОПУСКА ПОЗДРАВЛЕНИЯ
+      if (!isLetterRead && pageId !== "home" && pageId !== "letter") {
+        playSound("boing");
+        lockOverlay.classList.add("show");
+        return;
+      }
+
+      pageSections.forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      navPills.forEach(p => p.classList.toggle("active", p.dataset.page === pageId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      playSound("click");
+    }
+
+    navPills.forEach(pill => {
+      pill.addEventListener("click", () => navigateTo(pill.dataset.page));
+    });
+
+    document.getElementById("lock-go-read-btn").addEventListener("click", () => {
+      lockOverlay.classList.remove("show");
+      navigateTo("letter");
+    });
+
+    document.getElementById("confirm-read-btn")?.addEventListener("click", () => {
+      isLetterRead = true;
+      localStorage.setItem(STORAGE_KEY_READ, "true");
+      updateLockUI();
+      launchConfetti(140);
+      playSound("win");
+      showToast("🎉 Ура! Все разделы сайта теперь открыты!");
+    });
+
+    /* ========================================================================
+       ОБРАТНЫЙ ОТСЧЁТ ДО 12 ДЕКАБРЯ 2026
+       ======================================================================== */
+    function updateCountdown() {
+      const target = new Date("2026-12-12T00:00:00");
+      const now = new Date();
+      const diff = target - now;
+      const titleEl = document.getElementById("countdown-title");
+
+      // Проверяем, не наступил ли уже день рождения (12 декабря 2026)
+      if (diff <= 0) {
+        const isSameDay = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 12;
+        titleEl.textContent = isSameDay
+          ? "🎉 СЕГОДНЯ ДЕНЬ РОЖДЕНИЯ АСАДА! 14 ЛЕТ НАСТУПИЛО!"
+          : "🎂 ДЕНЬ РОЖДЕНИЯ АСАДА (12.12.2026) СОСТОЯЛСЯ! ПРАЗДНУЕМ!";
+        document.getElementById("cd-days").textContent = "14";
+        document.getElementById("cd-hours").textContent = "12";
+        document.getElementById("cd-mins").textContent = "12";
+        document.getElementById("cd-secs").textContent = "🎉";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* ========================================================================
+       РЕНДЕР 14 ПОЖЕЛАНИЙ
+       ======================================================================== */
+    function renderWishes() {
+      const grid = document.getElementById("wishes-grid");
+      const stats = document.getElementById("wishes-stats");
+      grid.innerHTML = "";
+      WISHES_DATA.forEach((w, idx) => {
+        const isLiked = likedWishes.includes(idx);
+        const card = document.createElement("div");
+        card.className = "wish-card" + (isLiked ? " liked" : "");
+        card.innerHTML = `
+          <div class="wish-num">${idx + 1}</div>
+          <div class="wish-icon">${w.icon}</div>
+          <div class="wish-title">${w.title}</div>
+          <div class="wish-text">${w.text}</div>
+          <div style="margin-top:12px; font-size:0.85rem; font-weight:700; color:${isLiked ? '#fbbf24' : '#64748b'};">
+            ${isLiked ? "⭐ В избранном!" : "☆ Нажми, чтобы отметить"}
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          if (likedWishes.includes(idx)) {
+            likedWishes = likedWishes.filter(i => i !== idx);
+          } else {
+            likedWishes.push(idx);
+            playSound("win");
+            launchConfetti(28);
+          }
+          localStorage.setItem(STORAGE_KEY_LIKES, JSON.stringify(likedWishes));
+          renderWishes();
+        });
+        grid.appendChild(card);
+      });
+      stats.textContent = `Отмечено пожеланий: ${likedWishes.length} из 14 ⭐`;
+    }
+
+    /* ========================================================================
+       РАЗДЕЛ «МИСТЕР ФИШ»
+       ======================================================================== */
+    function renderMisterFish() {
+      const memesGrid = document.getElementById("memes-grid");
+      memesGrid.innerHTML = FISH_MEMES.map(m => `
+        <div class="meme-card">
+          <div class="meme-top">${m.top}</div>
+          <div class="meme-quote">«${m.quote}»</div>
+          <div class="meme-caption">${m.caption}</div>
+        </div>
+      `).join("");
+
+      updateFishScoreUI();
+    }
+
+    function updateFishScoreUI() {
+      document.getElementById("fish-score").textContent = fishScore;
+      let rank = "Малёк-новичок";
+      if (fishScore >= 10) rank = "Бодрый Карась 😎";
+      if (fishScore >= 25) rank = "Королевский Лосось 👑";
+      if (fishScore >= 50) rank = "Абсолютный МИСТЕР ФИШ 🐟⚡";
+      document.getElementById("fish-rank").textContent = "Ранг: " + rank;
+    }
+
+    document.getElementById("fish-clicker-btn").addEventListener("click", () => {
+      fishScore++;
+      localStorage.setItem(STORAGE_KEY_FISH, String(fishScore));
+      updateFishScoreUI();
+      playSound("pop");
+      if (fishScore % 15 === 0) {
+        launchConfetti(45);
+        showToast(`🐟 Буль-буль! Уже ${fishScore} очков Фиша!`);
+      }
+    });
+
+    document.getElementById("random-fish-joke-btn").addEventListener("click", () => {
+      const joke = FISH_JOKES[Math.floor(Math.random() * FISH_JOKES.length)];
+      document.getElementById("fish-joke-output").textContent = joke;
+      playSound("pop");
+    });
+
+    /* ========================================================================
+       ВИКТОРИНА ОБ ИМЕНИННИКЕ
+       ======================================================================== */
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function renderQuiz() {
+      const box = document.getElementById("quiz-box");
+      if (quizIndex >= QUIZ_DATA.length) {
+        let verdict = "Хорошая попытка! Но Мистер Фиш способен на большее 😄";
+        if (quizScore >= 3) verdict = "Отличный результат! Ты знаешь Асада на ура! 🔥";
+        if (quizScore === QUIZ_DATA.length) verdict = "100% ПРОФИ! Абсолютный чемпион имени Асада! 🏆🐟";
+
+        box.innerHTML = `
+          <div style="text-align:center;">
+            <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+            <h3 style="font-size:1.7rem; margin-bottom:10px;">Результат: ${quizScore} из ${QUIZ_DATA.length}</h3>
+            <p style="color:#cbd5e1; margin-bottom:24px;">${verdict}</p>
+            <button class="btn btn-primary" onclick="restartQuiz()">🔄 Пройти викторину ещё раз</button>
+          </div>
+        `;
+        launchConfetti(90);
+        return;
+      }
+
+      const item = QUIZ_DATA[quizIndex];
+      const progress = (quizIndex / QUIZ_DATA.length) * 100;
+
+      box.innerHTML = `
+        <div class="quiz-progress-wrap"><div class="quiz-progress-bar" style="width:${progress}%"></div></div>
+        <div style="color:#94a3b8; font-size:0.9rem; margin-bottom:8px;">Вопрос ${quizIndex + 1} из ${QUIZ_DATA.length}</div>
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, i) => `<button class="quiz-opt" onclick="answerQuiz(${i}, this)">${opt}</button>`).join("")}
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      `;
+    }
+
+    window.answerQuiz = function(selected, btnEl) {
+      const item = QUIZ_DATA[quizIndex];
+      const allBtns = document.querySelectorAll(".quiz-opt");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("quiz-feedback");
+      fb.style.display = "block";
+
+      if (selected === item.correct) {
+        btnEl.classList.add("correct");
+        quizScore++;
+        fb.textContent = "✅ " + item.comment;
+        fb.style.color = "#6ee7b7";
+        playSound("win");
+      } else {
+        btnEl.classList.add("wrong");
+        allBtns[item.correct].classList.add("correct");
+        fb.textContent = "😅 Почти! " + item.comment;
+        fb.style.color = "#fda4af";
+        playSound("boing");
+      }
+
+      setTimeout(() => {
+        quizIndex++;
+        renderQuiz();
+      }, 1350);
+    };
+
+    window.restartQuiz = function() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    };
+
+    /* ========================================================================
+       СЕКРЕТНЫЕ ПОДАРКИ
+       ======================================================================== */
+    function renderGifts() {
+      const grid = document.getElementById("gifts-grid");
+      grid.innerHTML = "";
+      GIFTS_DATA.forEach(g => {
+        const isOpened = openedGifts.includes(g.id);
+        const box = document.createElement("div");
+        box.className = "gift-box" + (isOpened ? " opened" : "");
+        if (isOpened) {
+          box.innerHTML = `
+            <div class="gift-emoji">🎊</div>
+            <div style="font-weight:800; font-size:1.08rem; color:#fde047; margin-bottom:6px;">${g.title}</div>
+            <div style="font-size:0.92rem; color:#cbd5e1;">${g.desc}</div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="gift-emoji">🎁</div>
+            <div style="font-weight:800; font-size:1.05rem;">Секретный подарок #${g.id}</div>
+            <div style="font-size:0.86rem; color:#94a3b8; margin-top:6px;">Нажми, чтобы открыть!</div>
+          `;
+          box.addEventListener("click", () => {
+            openedGifts.push(g.id);
+            localStorage.setItem(STORAGE_KEY_GIFTS, JSON.stringify(openedGifts));
+            launchConfetti(60);
+            playSound("win");
+            showToast("🎁 Открыт подарок: " + g.title);
+            renderGifts();
+          });
+        }
+        grid.appendChild(box);
+      });
+    }
+
+    /* ========================================================================
+       ГЕНЕРАТОР СЛУЧАЙНЫХ ПРЕДСКАЗАНИЙ
+       ======================================================================== */
+    document.getElementById("oracle-btn").addEventListener("click", () => {
+      const orb = document.getElementById("oracle-orb");
+      const res = document.getElementById("oracle-result");
+      orb.classList.remove("spinning");
+      void orb.offsetWidth;
+      orb.classList.add("spinning");
+      playSound("pop");
+
+      setTimeout(() => {
+        const pred = ORACLE_PREDICTIONS[Math.floor(Math.random() * ORACLE_PREDICTIONS.length)];
+        res.textContent = pred;
+        launchConfetti(35);
+      }, 420);
+    });
+
+    /* ========================================================================
+       СТЕНА ПОЖЕЛАНИЙ
+       ======================================================================== */
+    function renderWall() {
+      const container = document.getElementById("wall-messages");
+      container.innerHTML = wallMessages.slice().reverse().map(msg => `
+        <div class="wall-item">
+          <div class="wall-item-head">
+            <span class="wall-author">${msg.emoji} ${escapeHtml(msg.name)}</span>
+            <span class="wall-date">${escapeHtml(msg.date)}</span>
+          </div>
+          <div style="color:#e2e8f0;">${escapeHtml(msg.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("wall-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("wall-name").value.trim();
+      const emoji = document.getElementById("wall-emoji").value;
+      const text = document.getElementById("wall-text").value.trim();
+      if (!name || !text) return;
+
+      const now = new Date().toLocaleDateString("ru-RU");
+      wallMessages.push({ name, emoji, text, date: now });
+      localStorage.setItem(STORAGE_KEY_WALL, JSON.stringify(wallMessages));
+
+      e.target.reset();
+      renderWall();
+      launchConfetti(40);
+      playSound("win");
+      showToast("📝 Сообщение добавлено на стену!");
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));
+    }
+
+    /* ========================================================================
+       ФИНАЛЬНАЯ СТРАНИЦА: ТОРТ И МЕГА-САЛЮТ
+       ======================================================================== */
+    let candlesBlown = false;
+    document.getElementById("cake-btn").addEventListener("click", () => {
+      candlesBlown = !candlesBlown;
+      const cake = document.getElementById("cake-btn");
+      const status = document.getElementById("cake-status");
+      if (candlesBlown) {
+        cake.textContent = "🍰✨";
+        status.textContent = "💨 Фууух! Свечи задуты! Желание отправлено во Вселенную!";
+        launchMegaSalute();
+        playSound("win");
+      } else {
+        cake.textContent = "🎂";
+        status.textContent = "🕯️ Свечи снова горят! Загадай ещё одно желание!";
+      }
+    });
+
+    /* ========================================================================
+       ПАСХАЛКИ И ВСПЛЫВАЮЩИЕ СООБЩЕНИЯ
+       ======================================================================== */
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3400);
+    }
+
+    let secretClicks = 0;
+    document.getElementById("secret-14").addEventListener("click", () => {
+      secretClicks++;
+      playSound("pop");
+      if (secretClicks === 5) {
+        secretClicks = 0;
+        launchMegaSalute();
+        showToast("🕵️ ПАСХАЛКА НАЙДЕНА! Секретный код счастья Асада активирован! 🐟💎");
+      }
+    });
+
+    document.getElementById("brand-logo").addEventListener("dblclick", () => {
+      showToast("🐟 Мистер Фиш передаёт: «Ты лучший!»");
+      launchConfetti(40);
+    });
+
+    document.getElementById("footer-secret-fish").addEventListener("click", () => {
+      showToast("🤫 Секретное сообщение: Пусть в 14 лет сбудется даже то, о чём ты никому не говорил!");
+      playSound("win");
+      launchConfetti(60);
+    });
+
+    // Сброс прогресса (удобно для тестирования перед отправкой)
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      if (confirm("Сбросить прогресс (письмо снова станет непрочитанным)?")) {
+        localStorage.removeItem(STORAGE_KEY_READ);
+        localStorage.removeItem(STORAGE_KEY_LIKES);
+        localStorage.removeItem(STORAGE_KEY_GIFTS);
+        localStorage.removeItem(STORAGE_KEY_FISH);
+        location.reload();
+      }
+    });
+
+    // Эффект искры при клике по любой кнопке
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button")) {
+        const dot = document.createElement("span");
+        dot.className = "ripple-effect";
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 550);
+      }
+    });
+
+    /* ========================================================================
+       МУЗЫКА И ЗВУКОВЫЕ ЭФФЕКТЫ (ЧИСТЫЙ WEB AUDIO API — БЕЗ ВНЕШНИХ ФАЙЛОВ)
+       ======================================================================== */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicTimer = null;
+    let noteStep = 0;
+
+    // Ноты весёлой праздничной мелодии («Happy Birthday» + аккорды)
+    const BIRTHDAY_MELODY = [
+      [261.63, 0.25], [261.63, 0.25], [293.66, 0.5], [261.63, 0.5], [349.23, 0.5], [329.63, 0.9],
+      [261.63, 0.25], [261.63, 0.25], [293.66, 0.5], [261.63, 0.5], [392.00, 0.5], [349.23, 0.9],
+      [261.63, 0.25], [261.63, 0.25], [523.25, 0.5], [440.00, 0.5], [349.23, 0.5], [329.63, 0.5], [293.66, 0.9],
+      [466.16, 0.25], [466.16, 0.25], [440.00, 0.5], [349.23, 0.5], [392.00, 0.5], [349.23, 1.0]
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, dur, type = "triangle", vol = 0.08) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    function playSound(kind) {
+      if (!audioCtx) return;
+      if (kind === "click") playTone(520, 0.07, "sine", 0.05);
+      if (kind === "pop") playTone(660, 0.09, "triangle", 0.08);
+      if (kind === "boing") playTone(190, 0.22, "sawtooth", 0.06);
+      if (kind === "win") {
+        playTone(523.25, 0.12, "triangle", 0.09);
+        setTimeout(() => playTone(659.25, 0.12, "triangle", 0.09), 90);
+        setTimeout(() => playTone(783.99, 0.25, "triangle", 0.1), 180);
+      }
+    }
+
+    function playNextNote() {
+      if (!isMusicPlaying) return;
+      const [freq, dur] = BIRTHDAY_MELODY[noteStep % BIRTHDAY_MELODY.length];
+      playTone(freq, dur * 0.9, "triangle", 0.07);
+      noteStep++;
+      musicTimer = setTimeout(playNextNote, dur * 520);
+    }
+
+    const musicBtn = document.getElementById("music-toggle");
+    musicBtn.addEventListener("click", () => {
+      ensureAudio();
+      isMusicPlaying = !isMusicPlaying;
+      if (isMusicPlaying) {
+        musicBtn.textContent = "🔊 Музыка: ВКЛ";
+        musicBtn.classList.add("music-on");
+        noteStep = 0;
+        playNextNote();
+        showToast("🎵 Праздничная музыка включена!");
+      } else {
+        musicBtn.textContent = "🔇 Музыка: ВЫКЛ";
+        musicBtn.classList.remove("music-on");
+        clearTimeout(musicTimer);
+      }
+    });
+
+    /* ========================================================================
+       CANVAS ДВИЖОК: КОНФЕТТИ И САЛЮТЫ
+       ======================================================================== */
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    const COLORS = ["#22d3ee", "#fbbf24", "#f472b6", "#a855f7", "#34d399", "#ffffff"];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 80) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 40,
+          vx: (Math.random() - 0.5) * 6,
+          vy: 2 + Math.random() * 5,
+          size: 5 + Math.random() * 6,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          life: 160 + Math.random() * 60,
+          type: "confetti"
+        });
+      }
+    }
+
+    function launchFireworksBurst(cx, cy) {
+      const x = cx ?? (canvas.width * (0.2 + Math.random() * 0.6));
+      const y = cy ?? (canvas.height * (0.2 + Math.random() * 0.4));
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65;
+        const speed = 2 + Math.random() * 5.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 3 + Math.random() * 3,
+          color,
+          life: 70 + Math.random() * 30,
+          type: "spark"
+        });
+      }
+    }
+
+    function launchMegaSalute() {
+      launchConfetti(140);
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => launchFireworksBurst(), i * 260);
+      }
+    }
+
+    document.getElementById("confetti-btn").addEventListener("click", () => {
+      ensureAudio();
+      playSound("pop");
+      launchConfetti(100);
+    });
+
+    function animateFX() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.type === "spark" ? 0.08 : 0.04;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 60));
+        ctx.fillStyle = p.color;
+        if (p.type === "spark") {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+        }
+
+        if (p.life <= 0 || p.y > canvas.height + 30) {
+          particles.splice(i, 1);
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateFX);
+    }
+    animateFX();
+
+    /* ========================================================================
+       ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+       ======================================================================== */
+    updateLockUI();
+    renderWishes();
+    renderMisterFish();
+    renderQuiz();
+    renderGifts();
+    renderWall();
+    // Небольшой приветственный салют конфетти при открытии
+    setTimeout(() => launchConfetti(50), 350);
+  </script>
 </body>
 </html>
