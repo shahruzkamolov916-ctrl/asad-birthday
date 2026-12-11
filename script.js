@@ -12,15 +12,10 @@ function updateCountdown(){let diff=BIRTHDAY-new Date();if(diff<=0){$('#days').t
 updateCountdown();setInterval(updateCountdown,1000);
 // Рисуем 14 карточек пожеланий.
 $('#wishGrid').innerHTML=wishes.map((w,i)=>`<article class="glass wish"><div class="num">ПОЖЕЛАНИЕ ${String(i+1).padStart(2,'0')}</div><div class="emoji">${w[2]}</div><h3>${w[0]}</h3><p>${w[1]}</p></article>`).join('');
-// Блокировка всех разделов до подтверждения прочтения письма.
-const gate=$('#gate'), site=$('#site');let read=localStorage.getItem('asad14_read')==='yes';
-function setGate(){gate.classList.toggle('hidden',read);site.classList.toggle('locked',!read);document.querySelectorAll('.navlinks button').forEach(b=>b.disabled=!read)}
-setGate();
-$('#gateGo').onclick=()=>{document.querySelector('#letter').scrollIntoView({behavior:'smooth'});toast('Мистер Фиш наблюдает за чтением 🐟')};
-$('#readBtn').onclick=()=>{read=true;localStorage.setItem('asad14_read','yes');setGate();confetti(65);toast('Доступ открыт! Мистер Фиш гордится тобой 🐟');document.querySelector('#wishes').scrollIntoView({behavior:'smooth'})};
-function go(id){if(!read){gate.classList.remove('hidden');return}document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+// Навигация открыта сразу: все разделы доступны без ограничений.
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('#surpriseTop').onclick=()=>{if(!read){gate.classList.remove('hidden');return}showModal('Сюрприз для Асада!','Ты официально получил +100 к удаче, +50 к настроению и бесконечный запас праздничного торта.','🎁');confetti(55)};
+$('#surpriseTop').onclick=()=>{showModal('Сюрприз для Асада!','Ты официально получил +100 к удаче, +50 к настроению и бесконечный запас праздничного торта.','🎁');confetti(55)};
 $('#fishSpeak').onclick=()=>{const lines=['Буль-буль! Асад, ты сегодня главный улов! 🐟','Мой прогноз: впереди море крутых событий!','Срочное сообщение: торт обнаружен. Повторяю: торт обнаружен!','14 лет? Это уже серьёзный рыбный стаж!'];toast(lines[Math.floor(Math.random()*lines.length)])};
 // Викторина с подсчётом очков. Ответы про личные предпочтения не выдумываем — вопросы праздничные.
 const questions=[
