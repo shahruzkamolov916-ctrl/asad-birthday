@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b1d">
+<title>Асаду 14 — День рождения!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap');
+:root{--bg:#090b1d;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--text:#f7f5ff;--muted:#b7b4d0;--pink:#ff63bd;--violet:#9b7bff;--cyan:#65e7ff;--gold:#ffd66b;--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 5%,#30205d 0,transparent 34%),radial-gradient(ellipse at 90% 25%,#123b58 0,transparent 30%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 90%);z-index:-1}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}.shell{width:min(1160px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(9,11,29,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:800 15px Unbounded,sans-serif;letter-spacing:-.5px}.brand span{color:var(--pink)}.navlinks{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.navlinks button,.music{background:transparent;padding:10px 12px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:700;transition:.2s}.navlinks button:hover,.navlinks button.active{background:rgba(255,255,255,.1);color:white}.music{border:1px solid var(--line);color:white}.hero{min-height:690px;display:grid;place-items:center;text-align:center;position:relative;padding:76px 0 90px}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);padding:9px 15px;border-radius:99px;color:#e4dfff;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font:800 clamp(42px,8vw,94px)/1.05 Unbounded,sans-serif;letter-spacing:-5px;margin:28px 0 18px}.gradient{background:linear-gradient(100deg,#fff 5%,#ff83ca 42%,#9f91ff 72%,#75edff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:clamp(15px,2vw,19px);max-width:650px;margin:0 auto 28px;line-height:1.7}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{padding:14px 21px;border-radius:15px;font-weight:800;background:linear-gradient(110deg,var(--pink),var(--violet));box-shadow:0 10px 35px #b04cff38;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}.btn.secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}.orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none;animation:float 6s ease-in-out infinite}.orb.one{width:115px;height:115px;background:radial-gradient(circle at 30% 30%,#fff,#ff65bc 40%,transparent 72%);top:15%;left:7%;opacity:.65}.orb.two{width:160px;height:160px;background:radial-gradient(circle at 35% 35%,#fff,#7868ff 42%,transparent 72%);right:4%;bottom:14%;opacity:.55;animation-delay:-3s}.orb.three{width:60px;height:60px;background:radial-gradient(circle,#fff,#62e9ff 50%,transparent 72%);right:18%;top:17%;opacity:.7;animation-delay:-1s}@keyframes float{50%{transform:translateY(-24px) rotate(15deg)}}.countdown{display:flex;justify-content:center;gap:12px;margin:36px auto 0}.timebox{min-width:78px;padding:14px 10px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.07);backdrop-filter:blur(10px)}.timebox strong{display:block;font:700 28px Unbounded}.timebox small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.section{padding:80px 0;scroll-margin-top:90px}.section-head{text-align:center;margin-bottom:34px}.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.section h2{font:700 clamp(28px,5vw,48px) Unbounded,sans-serif;letter-spacing:-2px;margin:12px 0}.section-head p{color:var(--muted);margin:0 auto;max-width:650px;line-height:1.7}.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(16px);box-shadow:0 20px 60px #0002}.letter{max-width:850px;margin:auto;padding:clamp(24px,5vw,48px);font-size:16px;line-height:1.95;color:#e9e6fa}.letter p{margin:0 0 17px}.signature{font:700 22px Unbounded;color:#ff9bd2;margin-top:28px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.wish{padding:22px;min-height:175px;position:relative;overflow:hidden;transition:.25s}.wish:hover{transform:translateY(-6px);border-color:#ff83ca88}.wish .num{font:800 12px Unbounded;color:var(--cyan)}.wish .emoji{font-size:27px;margin:14px 0 8px}.wish h3{margin:0 0 7px;font-size:16px}.wish p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.fishbox{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fish-main{padding:32px;min-height:280px;display:flex;flex-direction:column;justify-content:center}.fish-art{font-size:90px;filter:drop-shadow(0 15px 25px #ff66bc55);text-align:center}.fish-main h3{font:700 26px Unbounded;margin:8px 0}.fish-main p{color:var(--muted);line-height:1.7}.jokes{display:grid;gap:12px}.joke{padding:19px 22px;display:flex;gap:14px;align-items:center;font-weight:700}.joke span{font-size:25px}.quiz{max-width:760px;margin:auto;padding:30px}.progress{height:7px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:14px 0 24px}.progress div{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));width:0;transition:.3s}.question{font:700 21px Unbounded;line-height:1.4;margin:18px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{padding:14px;border-radius:14px;background:#ffffff0d;border:1px solid var(--line);text-align:left;font-weight:700;transition:.2s}.answer:hover{background:#a18aff2b;border-color:var(--violet)}.answer.correct{border-color:#5be5b1;background:#36d59b22}.answer.wrong{border-color:#ff7899;background:#ff789922}.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.giftgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gift{padding:28px 18px;text-align:center;cursor:pointer;transition:.25s}.gift:hover{transform:translateY(-7px) rotate(-1deg)}.gift .boxemoji{font-size:62px;display:block;filter:drop-shadow(0 8px 18px #ff61bb44)}.gift h3{margin:12px 0 5px}.gift p{font-size:12px;color:var(--muted);margin:0}.prediction{max-width:700px;margin:auto;padding:35px;text-align:center}.prediction .crystal{font-size:64px}.prediction-text{font:600 21px Unbounded;line-height:1.5;min-height:90px;margin:20px 0}.wall{max-width:850px;margin:auto;padding:28px}.field{width:100%;background:#090b1d88;border:1px solid var(--line);border-radius:13px;padding:14px;color:white;outline:none;margin-bottom:10px}.field:focus{border-color:var(--violet)}textarea.field{min-height:100px;resize:vertical}.wall-list{display:grid;gap:10px;margin-top:20px}.wall-note{padding:16px 18px;border-radius:15px;background:#ffffff0b;border:1px solid var(--line)}.wall-note strong{color:#ff9bd2}.wall-note p{margin:7px 0 0;color:#e4e0f5;line-height:1.5;overflow-wrap:anywhere}.finale{text-align:center;padding:90px 0 120px;position:relative;overflow:hidden}.finale h2{font:800 clamp(42px,9vw,100px)/1.1 Unbounded;letter-spacing:-5px;margin:20px 0}.finale p{color:var(--muted);font-size:18px}.footer{text-align:center;color:#77748f;padding:30px 0 45px;font-size:12px}.locked{filter:blur(5px);pointer-events:none;user-select:none}.overlay{position:fixed;inset:0;z-index:100;background:rgba(5,6,18,.94);display:grid;place-items:center;padding:20px;backdrop-filter:blur(18px)}.modal{width:min(550px,100%);padding:35px;text-align:center;animation:pop .35s ease}.modal .fish{font-size:75px}.modal h2{font:800 clamp(24px,5vw,34px) Unbounded;line-height:1.35;margin:14px 0}.modal p{color:var(--muted);line-height:1.7}.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:120;background:#fff;color:#161329;padding:13px 18px;border-radius:14px;font-weight:800;box-shadow:0 12px 35px #0005;transition:.3s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:110;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.2}}.secret{color:var(--gold);cursor:pointer;text-decoration:underline;text-decoration-style:dotted}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.nav{height:auto;min-height:70px;padding:12px 0;align-items:flex-start}.navlinks{max-width:70%}.navlinks button{padding:8px;font-size:11px}.fishbox{grid-template-columns:1fr}}
+@media(max-width:560px){.shell{width:min(100% - 24px,1160px)}.hero{min-height:650px;padding:65px 0}.hero h1{letter-spacing:-2.5px}.countdown{gap:7px}.timebox{min-width:65px;padding:12px 6px}.timebox strong{font-size:22px}.section{padding:60px 0}.grid{gap:10px}.wish{padding:16px;min-height:185px}.giftgrid{grid-template-columns:1fr}.gift{padding:22px}.answers{grid-template-columns:1fr}.quiz{padding:21px}.nav{display:block}.brand{margin:5px 0 10px}.navlinks{max-width:none;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.navlinks button{white-space:nowrap}.music{position:absolute;right:0;top:10px}.letter{font-size:14px}.finale h2{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="shell nav">
+  <div class="brand">ASAD<span>14</span> ✦</div>
+  <nav class="navlinks" aria-label="Навигация">
+   <button class="active" data-go="home">Главная</button><button data-go="letter">Письмо</button><button data-go="wishes">14 пожеланий</button><button data-go="fish">Мистер Фиш</button><button data-go="quiz">Викторина</button><button data-go="gifts">Подарки</button><button data-go="prediction">Предсказание</button><button data-go="wall">Стена</button><button data-go="finale">Финал</button>
+  </nav>
+  <button class="music" id="musicBtn" type="button">♫ Музыка: выкл.</button>
+ </div>
+</header>
+<main id="site">
+<section class="hero shell" id="home">
+ <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+ <div>
+  <div class="eyebrow">✦ 12 декабря 2026 · особенный день ✦</div>
+  <h1>С днём рождения,<br><span class="gradient">Асад!</span></h1>
+  <p>Сегодня прокачивается твой уровень до <b>14</b>. Желаем эпичных побед, невероятных приключений и чтобы удача всегда была на твоей стороне!</p>
+  <div class="hero-actions"><button class="btn" data-go="letter" type="button">Открыть поздравление ✨</button><button class="btn secondary" id="surpriseTop" type="button">Сюрприз 🎁</button></div>
+  <div class="countdown" aria-label="Обратный отсчёт">
+   <div class="timebox"><strong id="days">00</strong><small>дней</small></div><div class="timebox"><strong id="hours">00</strong><small>часов</small></div><div class="timebox"><strong id="minutes">00</strong><small>минут</small></div><div class="timebox"><strong id="seconds">00</strong><small>секунд</small></div>
+  </div>
+  <p id="countLabel" style="font-size:12px;margin-top:12px">До твоего дня рождения осталось…</p>
+ </div>
+</section>
+<section class="section shell" id="letter">
+ <div class="section-head"><div class="kicker">самое важное</div><h2>Письмо для Асада 💌</h2><p>Это нельзя пролистать. Тут официально много хороших слов и немного подозрительного юмора.</p></div>
+ <article class="glass letter">
+  <p>Дорогой Асад!</p>
+  <p>С днём рождения! Сегодня тебе исполняется <b>14 лет</b> — поздравляем с новым уровнем! Желаем, чтобы в жизни было побольше моментов, когда всё получается с первой попытки, интернет не лагает, а будильник почему-то сам решает дать поспать ещё час.</p>
+  <p>Пусть каждый день приносит что-то интересное: новые идеи, классные знакомства, смешные истории и поводы гордиться собой. Желаем здоровья, сил, уверенности и огромного запаса хорошего настроения. Если вдруг появится сложный босс под названием «контрольная» — пусть у тебя всегда будет нужный навык и правильный ответ.</p>
+  <p>Не забывай отдыхать, смеяться над глупостями, пробовать новое и оставаться собой. Пусть рядом будут люди, с которыми можно и серьёзно поговорить, и смеяться до слёз. А все неприятности пусть уходят быстрее, чем заряд телефона на одном проценте.</p>
+  <p>И отдельное пожелание от мистера Фиша: чтобы рыбные дела шли отлично, удача клевала каждый день, а проблемы попадались только в мемах. 🐟</p>
+  <p>С четырнадцатилетием! Пусть этот год станет одним из самых ярких — с большими победами, крутыми воспоминаниями и кучей счастливых моментов.</p>
+  <div class="signature">Твой друг ❤️</div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px">P.S. Если дочитал до сюда — ты заслужил уважение мистера Фиша.</p>
+  <div style="text-align:center;margin-top:24px"><button class="btn" id="readBtn" type="button">Я прочитал поздравление ❤️</button></div>
+ </article>
+</section>
+<section class="section shell" id="wishes">
+ <div class="section-head"><div class="kicker">14 причин улыбнуться</div><h2>14 пожеланий 🎯</h2><p>По одному пожеланию на каждый год твоего нового уровня.</p></div>
+ <div class="grid" id="wishGrid"></div>
+</section>
+<section class="section shell" id="fish">
+ <div class="section-head"><div class="kicker">эксклюзивный выпуск</div><h2>Мистер Фиш 🐟</h2><p>Он не просил разрешения появиться на сайте. Он просто здесь главный.</p></div>
+ <div class="fishbox">
+  <div class="glass fish-main"><div class="fish-art">🐟</div><h3>Мистер Фиш</h3><p>Легендарная рыба, эксперт по праздникам, мемам и внезапным появлениям. Его девиз: «Меньше грусти — больше пузырьков!»</p><button class="btn" id="fishSpeak" type="button">Спросить мистера Фиша</button></div>
+  <div class="jokes">
+   <div class="glass joke"><span>🐠</span><div>Почему рыбы не играют в прятки?<br><small style="color:var(--muted)">Потому что их всё равно выдаёт всплывающее окно.</small></div></div>
+   <div class="glass joke"><span>🎮</span><div>Асад достиг 14 уровня!<br><small style="color:var(--muted)">Новый навык разблокирован: быть ещё круче.</small></div></div>
+   <div class="glass joke"><span>🫧</span><div>Мистер Фиш зашёл в чат…<br><small style="color:var(--muted)">…и забрал весь кислород у скучных шуток.</small></div></div>
+   <div class="glass joke"><span>👑</span><div>Кто сегодня главный?<br><small style="color:var(--muted)">Асад. Даже рыба это подтвердила.</small></div></div>
+  </div>
+ </div>
+</section>
+<section class="section shell" id="quiz">
+ <div class="section-head"><div class="kicker">проверка знаний</div><h2>Викторина об имениннике 🧠</h2><p>Проверь, насколько хорошо ты знаешь главного героя этого дня. Здесь можно отвечать и просто ради веселья.</p></div>
+ <div class="glass quiz">
+  <div class="quiz-meta"><span id="quizStep">Вопрос 1 из 5</span><span id="quizScore">Счёт: 0</span></div><div class="progress"><div id="quizProgress"></div></div>
+  <div id="quizArea"><div class="question">Сколько лет исполняется Асаду?</div><div class="answers"><button class="answer" data-answer="0">13</button><button class="answer" data-answer="1">14</button><button class="answer" data-answer="2">15</button><button class="answer" data-answer="3">100 (по вайбу)</button></div></div>
+ </div>
+</section>
+<section class="section shell" id="gifts">
+ <div class="section-head"><div class="kicker">только для именинника</div><h2>Секретные подарки 🎁</h2><p>Выбери коробку и открой сюрприз. Внутри — праздничная магия.</p></div>
+ <div class="giftgrid">
+  <button class="glass gift" data-gift="0" type="button"><span class="boxemoji">🎁</span><h3>Коробка №1</h3><p>Нажми, чтобы открыть</p></button>
+  <button class="glass gift" data-gift="1" type="button"><span class="boxemoji">🎁</span><h3>Коробка №2</h3><p>Нажми, чтобы открыть</p></button>
+  <button class="glass gift" data-gift="2" type="button"><span class="boxemoji">🎁</span><h3>Коробка №3</h3><p>Нажми, чтобы открыть</p></button>
+ </div>
+</section>
+<section class="section shell" id="prediction">
+ <div class="section-head"><div class="kicker">заглянем в будущее</div><h2>Генератор предсказаний 🔮</h2><p>Мистер Фиш подключился к космическому Wi-Fi и готов раскрыть твою судьбу.</p></div>
+ <div class="glass prediction"><div class="crystal">🔮</div><div class="prediction-text" id="predictionText">Нажми на кнопку — и узнай, что приготовил тебе новый год жизни!</div><button class="btn" id="predictBtn" type="button">Узнать предсказание ✨</button></div>
+</section>
+<section class="section shell" id="wall">
+ <div class="section-head"><div class="kicker">оставь свой след</div><h2>Стена пожеланий 📝</h2><p>Напиши доброе слово для Асада. Сообщения сохраняются в этом браузере.</p></div>
+ <div class="glass wall">
+  <form id="wishForm"><input class="field" id="wishName" maxlength="28" placeholder="Твоё имя" required><textarea class="field" id="wishMessage" maxlength="240" placeholder="Напиши пожелание Асаду…" required></textarea><button class="btn" type="submit">Опубликовать ❤️</button></form>
+  <div class="wall-list" id="wallList"></div>
+ </div>
+</section>
+<section class="finale shell" id="finale">
+ <div class="eyebrow">миссия выполнена · уровень 14</div>
+ <h2><span class="gradient">С ДНЁМ<br>РОЖДЕНИЯ!</span></h2>
+ <p>Асад, пусть впереди будет целая вселенная крутых событий. Ты легенда этого дня! 🥳</p>
+ <button class="btn" id="fireworksBtn" type="button">Запустить праздничный салют 🎆</button>
+ <p style="font-size:13px;margin-top:25px">12.12.2026 · Сделано с уважением и хорошим настроением</p>
+ <div class="secret" id="easter" style="margin-top:28px;font-size:12px">псс… нажми сюда 5 раз для секретного сообщения</div>
+</section>
+</main>
+<footer class="footer">ASAD 14 · Праздничный сайт · Все права на хорошее настроение принадлежат Асаду</footer>
+<div class="overlay" id="gate">
+ <div class="glass modal">
+  <div class="fish">🐟</div><h2>НО НО НО!<br><span class="gradient">МИСТЕР ФИШ,</span><br>ПРОЧИТАЙ СНАЧАЛА ПОЖЕЛАНИЕ! 😂</h2>
+  <p>Другие разделы пока закрыты. Сначала прочитай письмо — мистер Фиш лично следит за порядком!</p>
+  <div class="modal-actions"><button class="btn" id="gateGo" type="button">Ладно, читаю 😂</button></div>
+ </div>
+</div>
+<div class="overlay hidden" id="messageModal"><div class="glass modal"><div class="fish" id="modalEmoji">✨</div><h2 id="modalTitle">Сюрприз!</h2><p id="modalText"></p><div class="modal-actions"><button class="btn" id="modalClose" type="button">Круто! ❤️</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// Все основные настройки собраны здесь — поздравление легко изменить под себя.
+const BIRTHDAY = new Date('2026-12-12T00:00:00+05:00');
+const wishes = [
+ ['Здоровья','Пусть энергии хватает на все приключения.','💪'],['Удачи','Пусть нужный шанс всегда оказывается рядом.','🍀'],['Побед','Пусть сложные уровни покоряются.','🏆'],['Друзей','Пусть рядом будут верные и весёлые люди.','🤝'],['Радости','Побольше поводов улыбаться каждый день.','😄'],['Успехов','Пусть старания превращаются в результат.','🚀'],['Вдохновения','Пусть крутые идеи не заканчиваются.','💡'],['Приключений','Пусть каждый месяц приносит историю.','🌍'],['Уверенности','Смело пробуй новое и верь в себя.','🦁'],['Отдыха','Пусть будет время и на дела, и на чилл.','🎧'],['Исполнения желаний','Пусть мечты постепенно становятся планами.','⭐'],['Классных эмоций','Пусть год будет ярким и незабываемым.','🎉'],['Новых открытий','Пусть мир удивляет только хорошим.','🧭'],['Счастья','Пусть хороших дней будет очень-очень много.','❤️']
+];
+const $ = s => document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
+function showModal(title,text,emoji='✨'){ $('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalEmoji').textContent=emoji;$('#messageModal').classList.remove('hidden');}
+$('#modalClose').onclick=()=>$('#messageModal').classList.add('hidden');
+function confetti(amount=90){const colors=['#ff63bd','#9b7bff','#65e7ff','#ffd66b','#ffffff'];for(let i=0;i<amount;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDuration=(2.2+Math.random()*2.8)+'s';el.style.animationDelay=(Math.random()*.5)+'s';el.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(el);setTimeout(()=>el.remove(),5500)}}
+function updateCountdown(){let diff=BIRTHDAY-new Date();if(diff<=0){$('#days').textContent=$('#hours').textContent=$('#minutes').textContent=$('#seconds').textContent='00';$('#countLabel').textContent='СЕГОДНЯ ТВОЙ ДЕНЬ! С ДНЁМ РОЖДЕНИЯ! 🎉';return}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$('#days').textContent=String(d).padStart(2,'0');$('#hours').textContent=String(h).padStart(2,'0');$('#minutes').textContent=String(m).padStart(2,'0');$('#seconds').textContent=String(s).padStart(2,'0')}
+updateCountdown();setInterval(updateCountdown,1000);
+// Рисуем 14 карточек пожеланий.
+$('#wishGrid').innerHTML=wishes.map((w,i)=>`<article class="glass wish"><div class="num">ПОЖЕЛАНИЕ ${String(i+1).padStart(2,'0')}</div><div class="emoji">${w[2]}</div><h3>${w[0]}</h3><p>${w[1]}</p></article>`).join('');
+// Блокировка всех разделов до подтверждения прочтения письма.
+const gate=$('#gate'), site=$('#site');let read=localStorage.getItem('asad14_read')==='yes';
+function setGate(){gate.classList.toggle('hidden',read);site.classList.toggle('locked',!read);document.querySelectorAll('.navlinks button').forEach(b=>b.disabled=!read)}
+setGate();
+$('#gateGo').onclick=()=>{document.querySelector('#letter').scrollIntoView({behavior:'smooth'});toast('Мистер Фиш наблюдает за чтением 🐟')};
+$('#readBtn').onclick=()=>{read=true;localStorage.setItem('asad14_read','yes');setGate();confetti(65);toast('Доступ открыт! Мистер Фиш гордится тобой 🐟');document.querySelector('#wishes').scrollIntoView({behavior:'smooth'})};
+function go(id){if(!read){gate.classList.remove('hidden');return}document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('#surpriseTop').onclick=()=>{if(!read){gate.classList.remove('hidden');return}showModal('Сюрприз для Асада!','Ты официально получил +100 к удаче, +50 к настроению и бесконечный запас праздничного торта.','🎁');confetti(55)};
+$('#fishSpeak').onclick=()=>{const lines=['Буль-буль! Асад, ты сегодня главный улов! 🐟','Мой прогноз: впереди море крутых событий!','Срочное сообщение: торт обнаружен. Повторяю: торт обнаружен!','14 лет? Это уже серьёзный рыбный стаж!'];toast(lines[Math.floor(Math.random()*lines.length)])};
+// Викторина с подсчётом очков. Ответы про личные предпочтения не выдумываем — вопросы праздничные.
+const questions=[
+ {q:'Сколько лет исполняется Асаду?',a:['13','14','15','100 (по вайбу)'],c:1},
+ {q:'В какой день отмечаем день рождения?',a:['10 декабря','11 декабря','12 декабря','31 декабря'],c:2},
+ {q:'Кто сегодня главный герой?',a:['Мистер Фиш','Асад','Торт','Все сразу'],c:1},
+ {q:'Что лучше всего пожелать имениннику?',a:['Удачи и счастья','Побольше лагов','Домашку на праздник','Разряженный телефон'],c:0},
+ {q:'Какой уровень открылся у Асада?',a:['Уровень 12','Уровень 13','Уровень 14','Уровень 99'],c:2}
+];let qi=0,score=0,answered=false;
+function renderQuiz(){const q=questions[qi];$('#quizStep').textContent=`Вопрос ${qi+1} из ${questions.length}`;$('#quizScore').textContent=`Счёт: ${score}`;$('#quizProgress').style.width=(qi/questions.length*100)+'%';$('#quizArea').innerHTML=`<div class="question">${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" data-answer="${i}" type="button">${a}</button>`).join('')}</div>`;$('#quizArea').querySelectorAll('.answer').forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.answer))}
+function answerQuiz(n){if(answered)return;answered=true;const q=questions[qi];$('#quizArea').querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===n)b.classList.add('wrong')});if(n===q.c)score++;$('#quizScore').textContent=`Счёт: ${score}`;setTimeout(()=>{qi++;answered=false;if(qi<questions.length)renderQuiz();else{$('#quizProgress').style.width='100%';$('#quizArea').innerHTML=`<div class="question">Твой результат: ${score} из ${questions.length} 🎉</div><p style="color:var(--muted)">Мистер Фиш ставит тебе ${score>=4?'легендарный':'почётный'} балл за участие!</p><button class="btn" id="quizAgain" type="button">Пройти ещё раз</button>`;$('#quizAgain').onclick=()=>{qi=0;score=0;renderQuiz()};confetti(45)}},850)}
+renderQuiz();
+// Подарки открываются по нажатию, каждый — отдельный сюрприз.
+const gifts=[
+ ['🎮','Подарок №1: режим победителя','Пусть каждый новый уровень даётся легко, а победы запоминаются надолго!'],
+ ['🍰','Подарок №2: торт без калорий… для мечты','Сегодня можно официально съесть кусочек праздничного настроения. И ещё один.'],
+ ['🚀','Подарок №3: билет в крутой год','Впереди 365 возможностей попробовать что-то новое и сделать этот год легендарным!']
+];
+document.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{const g=gifts[+b.dataset.gift];b.querySelector('.boxemoji').textContent='🎊';b.querySelector('p').textContent='Открыто!';showModal(g[1],g[2],g[0]);confetti(38)});
+const predictions=['В ближайшее время тебя ждёт неожиданно классная новость.','Твоя следующая идея окажется лучше, чем ты думаешь.','Скоро появится повод гордиться собой — не пропусти его!','Тебя ждёт день, который захочется повторить.','Удача уже направляется к тебе. Она просто немного заблудилась.','Один из обычных дней превратится в отличную историю.','Твой новый уровень принесёт новые возможности.','Мистер Фиш видит в будущем много смеха и вкусной еды.','Смелая попытка принесёт полезный опыт и приятный результат.'];
+$('#predictBtn').onclick=()=>{$('#predictionText').textContent=predictions[Math.floor(Math.random()*predictions.length)];confetti(22)};
+$('#wishForm').onsubmit=e=>{e.preventDefault();const name=$('#wishName').value.trim(),message=$('#wishMessage').value.trim();if(!name||!message)return;const notes=JSON.parse(localStorage.getItem('asad14_wall')||'[]');notes.unshift({name,message});localStorage.setItem('asad14_wall',JSON.stringify(notes.slice(0,30)));$('#wishName').value='';$('#wishMessage').value='';renderWall();toast('Пожелание добавлено ❤️');confetti(18)};
+function renderWall(){const notes=JSON.parse(localStorage.getItem('asad14_wall')||'[]');$('#wallList').innerHTML=notes.length?notes.map(n=>`<article class="wall-note"><strong>${escapeHTML(n.name)}</strong><p>${escapeHTML(n.message)}</p></article>`).join(''):'<p style="color:var(--muted);text-align:center">Пока здесь тихо. Стань первым, кто оставит пожелание!</p>'}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderWall();
+// Музыка создаётся средствами браузера — внешний аудиофайл не нужен.
+let audioCtx=null,oscillators=[],musicOn=false,melodyTimer=null;
+function startMusic(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Браузер не поддерживает праздничное аудио');return}audioCtx=audioCtx||new AC();audioCtx.resume();musicOn=true;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];let i=0;function play(){if(!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.32);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.34);melodyTimer=setTimeout(play,390)}play();$('#musicBtn').textContent='♫ Музыка: вкл.'}
+function stopMusic(){musicOn=false;clearTimeout(melodyTimer);$('#musicBtn').textContent='♫ Музыка: выкл.'}
+$('#musicBtn').onclick=()=>{if(musicOn)stopMusic();else startMusic()};
+$('#fireworksBtn').onclick=()=>{confetti(180);showModal('БА-БА-БА-БАХ! 🎆','Праздничный салют запущен! С днём рождения, Асад! Пусть всё будет супер!','🎇')};
+let easterCount=0;$('#easter').onclick=()=>{easterCount++;if(easterCount>=5){easterCount=0;showModal('СЕКРЕТНОЕ ПОСЛАНИЕ','Если ты нашёл это сообщение, значит, внимательность у тебя на максимуме. Мистер Фиш передаёт: ты легенда! 🐟','🕵️');confetti(50)}else toast(`Ещё ${5-easterCount} нажатия до секрета…`)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#messageModal').classList.add('hidden')});
+if(new Date()>=BIRTHDAY){confetti(70);$('#countLabel').textContent='СЕГОДНЯ ТВОЙ ДЕНЬ! С ДНЁМ РОЖДЕНИЯ! 🎉'}
+</script>
+</body>
+</html>
