@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b1d">
+<title>Асаду 14 — День рождения!</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="topbar">
+ <div class="shell nav">
+  <div class="brand">ASAD<span>14</span> ✦</div>
+  <nav class="navlinks" aria-label="Навигация">
+   <button class="active" data-go="home">Главная</button><button data-go="letter">Письмо</button><button data-go="wishes">14 пожеланий</button><button data-go="fish">Мистер Фиш</button><button data-go="quiz">Викторина</button><button data-go="gifts">Подарки</button><button data-go="prediction">Предсказание</button><button data-go="wall">Стена</button><button data-go="finale">Финал</button>
+  </nav>
+  <button class="music" id="musicBtn" type="button">♫ Музыка: выкл.</button>
+ </div>
+</header>
+<main id="site">
+<section class="hero shell" id="home">
+ <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+ <div>
+  <div class="eyebrow">✦ 12 декабря 2026 · особенный день ✦</div>
+  <h1>С днём рождения,<br><span class="gradient">Асад!</span></h1>
+  <p>Сегодня прокачивается твой уровень до <b>14</b>. Желаем эпичных побед, невероятных приключений и чтобы удача всегда была на твоей стороне!</p>
+  <div class="hero-actions"><button class="btn" data-go="letter" type="button">Открыть поздравление ✨</button><button class="btn secondary" id="surpriseTop" type="button">Сюрприз 🎁</button></div>
+  <div class="countdown" aria-label="Обратный отсчёт">
+   <div class="timebox"><strong id="days">00</strong><small>дней</small></div><div class="timebox"><strong id="hours">00</strong><small>часов</small></div><div class="timebox"><strong id="minutes">00</strong><small>минут</small></div><div class="timebox"><strong id="seconds">00</strong><small>секунд</small></div>
+  </div>
+  <p id="countLabel" style="font-size:12px;margin-top:12px">До твоего дня рождения осталось…</p>
+ </div>
+</section>
+<section class="section shell" id="letter">
+ <div class="section-head"><div class="kicker">самое важное</div><h2>Письмо для Асада 💌</h2><p>Это нельзя пролистать. Тут официально много хороших слов и немного подозрительного юмора.</p></div>
+ <article class="glass letter">
+  <p>Дорогой Асад!</p>
+  <p>С днём рождения! Сегодня тебе исполняется <b>14 лет</b> — поздравляем с новым уровнем! Желаем, чтобы в жизни было побольше моментов, когда всё получается с первой попытки, интернет не лагает, а будильник почему-то сам решает дать поспать ещё час.</p>
+  <p>Пусть каждый день приносит что-то интересное: новые идеи, классные знакомства, смешные истории и поводы гордиться собой. Желаем здоровья, сил, уверенности и огромного запаса хорошего настроения. Если вдруг появится сложный босс под названием «контрольная» — пусть у тебя всегда будет нужный навык и правильный ответ.</p>
+  <p>Не забывай отдыхать, смеяться над глупостями, пробовать новое и оставаться собой. Пусть рядом будут люди, с которыми можно и серьёзно поговорить, и смеяться до слёз. А все неприятности пусть уходят быстрее, чем заряд телефона на одном проценте.</p>
+  <p>И отдельное пожелание от мистера Фиша: чтобы рыбные дела шли отлично, удача клевала каждый день, а проблемы попадались только в мемах. 🐟</p>
+  <p>С четырнадцатилетием! Пусть этот год станет одним из самых ярких — с большими победами, крутыми воспоминаниями и кучей счастливых моментов.</p>
+  <div class="signature">Твой друг ❤️</div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px">P.S. Если дочитал до сюда — ты заслужил уважение мистера Фиша.</p>
+  <div style="text-align:center;margin-top:24px"><button class="btn" id="readBtn" type="button">Я прочитал поздравление ❤️</button></div>
+ </article>
+</section>
+<section class="section shell" id="wishes">
+ <div class="section-head"><div class="kicker">14 причин улыбнуться</div><h2>14 пожеланий 🎯</h2><p>По одному пожеланию на каждый год твоего нового уровня.</p></div>
+ <div class="grid" id="wishGrid"></div>
+</section>
+<section class="section shell" id="fish">
+ <div class="section-head"><div class="kicker">эксклюзивный выпуск</div><h2>Мистер Фиш 🐟</h2><p>Он не просил разрешения появиться на сайте. Он просто здесь главный.</p></div>
+ <div class="fishbox">
+  <div class="glass fish-main"><div class="fish-art">🐟</div><h3>Мистер Фиш</h3><p>Легендарная рыба, эксперт по праздникам, мемам и внезапным появлениям. Его девиз: «Меньше грусти — больше пузырьков!»</p><button class="btn" id="fishSpeak" type="button">Спросить мистера Фиша</button></div>
+  <div class="jokes">
+   <div class="glass joke"><span>🐠</span><div>Почему рыбы не играют в прятки?<br><small style="color:var(--muted)">Потому что их всё равно выдаёт всплывающее окно.</small></div></div>
+   <div class="glass joke"><span>🎮</span><div>Асад достиг 14 уровня!<br><small style="color:var(--muted)">Новый навык разблокирован: быть ещё круче.</small></div></div>
+   <div class="glass joke"><span>🫧</span><div>Мистер Фиш зашёл в чат…<br><small style="color:var(--muted)">…и забрал весь кислород у скучных шуток.</small></div></div>
+   <div class="glass joke"><span>👑</span><div>Кто сегодня главный?<br><small style="color:var(--muted)">Асад. Даже рыба это подтвердила.</small></div></div>
+  </div>
+ </div>
+</section>
+<section class="section shell" id="quiz">
+ <div class="section-head"><div class="kicker">проверка знаний</div><h2>Викторина об имениннике 🧠</h2><p>Проверь, насколько хорошо ты знаешь главного героя этого дня. Здесь можно отвечать и просто ради веселья.</p></div>
+ <div class="glass quiz">
+  <div class="quiz-meta"><span id="quizStep">Вопрос 1 из 5</span><span id="quizScore">Счёт: 0</span></div><div class="progress"><div id="quizProgress"></div></div>
+  <div id="quizArea"><div class="question">Сколько лет исполняется Асаду?</div><div class="answers"><button class="answer" data-answer="0">13</button><button class="answer" data-answer="1">14</button><button class="answer" data-answer="2">15</button><button class="answer" data-answer="3">100 (по вайбу)</button></div></div>
+ </div>
+</section>
+<section class="section shell" id="gifts">
+ <div class="section-head"><div class="kicker">только для именинника</div><h2>Секретные подарки 🎁</h2><p>Выбери коробку и открой сюрприз. Внутри — праздничная магия.</p></div>
+ <div class="giftgrid">
+  <button class="glass gift" data-gift="0" type="button"><span class="boxemoji">🎁</span><h3>Коробка №1</h3><p>Нажми, чтобы открыть</p></button>
+  <button class="glass gift" data-gift="1" type="button"><span class="boxemoji">🎁</span><h3>Коробка №2</h3><p>Нажми, чтобы открыть</p></button>
+  <button class="glass gift" data-gift="2" type="button"><span class="boxemoji">🎁</span><h3>Коробка №3</h3><p>Нажми, чтобы открыть</p></button>
+ </div>
+</section>
+<section class="section shell" id="prediction">
+ <div class="section-head"><div class="kicker">заглянем в будущее</div><h2>Генератор предсказаний 🔮</h2><p>Мистер Фиш подключился к космическому Wi-Fi и готов раскрыть твою судьбу.</p></div>
+ <div class="glass prediction"><div class="crystal">🔮</div><div class="prediction-text" id="predictionText">Нажми на кнопку — и узнай, что приготовил тебе новый год жизни!</div><button class="btn" id="predictBtn" type="button">Узнать предсказание ✨</button></div>
+</section>
+<section class="section shell" id="wall">
+ <div class="section-head"><div class="kicker">оставь свой след</div><h2>Стена пожеланий 📝</h2><p>Напиши доброе слово для Асада. Сообщения сохраняются в этом браузере.</p></div>
+ <div class="glass wall">
+  <form id="wishForm"><input class="field" id="wishName" maxlength="28" placeholder="Твоё имя" required><textarea class="field" id="wishMessage" maxlength="240" placeholder="Напиши пожелание Асаду…" required></textarea><button class="btn" type="submit">Опубликовать ❤️</button></form>
+  <div class="wall-list" id="wallList"></div>
+ </div>
+</section>
+<section class="finale shell" id="finale">
+ <div class="eyebrow">миссия выполнена · уровень 14</div>
+ <h2><span class="gradient">С ДНЁМ<br>РОЖДЕНИЯ!</span></h2>
+ <p>Асад, пусть впереди будет целая вселенная крутых событий. Ты легенда этого дня! 🥳</p>
+ <button class="btn" id="fireworksBtn" type="button">Запустить праздничный салют 🎆</button>
+ <p style="font-size:13px;margin-top:25px">12.12.2026 · Сделано с уважением и хорошим настроением</p>
+ <div class="secret" id="easter" style="margin-top:28px;font-size:12px">псс… нажми сюда 5 раз для секретного сообщения</div>
+</section>
+</main>
+<footer class="footer">ASAD 14 · Праздничный сайт · Все права на хорошее настроение принадлежат Асаду</footer>
+<div class="overlay" id="gate">
+ <div class="glass modal">
+  <div class="fish">🐟</div><h2>НО НО НО!<br><span class="gradient">МИСТЕР ФИШ,</span><br>ПРОЧИТАЙ СНАЧАЛА ПОЖЕЛАНИЕ! 😂</h2>
+  <p>Другие разделы пока закрыты. Сначала прочитай письмо — мистер Фиш лично следит за порядком!</p>
+  <div class="modal-actions"><button class="btn" id="gateGo" type="button">Ладно, читаю 😂</button></div>
+ </div>
+</div>
+<div class="overlay hidden" id="messageModal"><div class="glass modal"><div class="fish" id="modalEmoji">✨</div><h2 id="modalTitle">Сюрприз!</h2><p id="modalText"></p><div class="modal-actions"><button class="btn" id="modalClose" type="button">Круто! ❤️</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
